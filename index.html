@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>신광손칼국수 | SHINKWANG SON-KALGUKSU</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & RESET (PURE VANILLA CSS - NO EXTERNAL CDN REQUIRED)
+       ========================================================================= */
+    :root {
+      --bg-hanji: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --border-sand: #E6DDD0;
+      --border-soft: #EFE9DF;
+      --text-ink: #1F1D1A;
+      --text-muted: #6A635A;
+      --crimson: #D93848;
+      --crimson-dark: #B72635;
+      --crimson-soft: #FDF0F1;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --sky-soft: #E0F2FE;
+      --sky-text: #0369A1;
+      --orange-soft: #FFEDD5;
+      --orange-text: #C2410C;
+      --shadow-sm: 0 2px 8px rgba(31, 29, 26, 0.05);
+      --shadow-md: 0 8px 24px rgba(31, 29, 26, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-hanji);
+      color: var(--text-ink);
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       SCREEN 1: LANDING (10 STATIC SVG FLAG BUTTONS)
+       ========================================================================= */
+    .landing-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 28px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-sand);
+      box-shadow: var(--shadow-sm);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #423D36;
+      text-transform: uppercase;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--crimson);
+    }
+
+    .brand-title {
+      font-size: clamp(2.1rem, 7vw, 3.1rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--text-ink);
+      margin-top: 4px;
+    }
+
+    .brand-title .accent {
+      color: var(--crimson);
+    }
+
+    .brand-sub {
+      font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .brand-prompt {
+      margin-top: 6px;
+      font-size: clamp(0.88rem, 3vw, 1rem);
+      font-weight: 700;
+      color: var(--text-ink);
+      padding-bottom: 5px;
+      border-bottom: 2px solid rgba(217, 56, 72, 0.38);
+    }
+
+    /* 2x5 on Mobile, 5x2 on Tablet/Desktop */
+    .flag-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .landing-wrap {
+        padding: 44px 24px 36px;
+      }
+      .flag-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+      }
+    }
+
+    .flag-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 16px 10px;
+      min-height: 118px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .flag-btn:hover {
+      border-color: var(--crimson);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .flag-btn:active {
+      transform: scale(0.97);
+    }
+
+    .flag-frame {
+      width: 66px;
+      aspect-ratio: 3 / 2;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+      flex-shrink: 0;
+    }
+
+    .flag-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .flag-native {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-ink);
+      line-height: 1.2;
+    }
+
+    .flag-sub {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .landing-footer {
+      border-top: 1px solid var(--border-sand);
+      padding-top: 16px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .landing-footer .hours-line {
+      font-weight: 700;
+      color: #3D3832;
+    }
+
+    .landing-footer .phone-link {
+      font-weight: 800;
+      color: var(--text-ink);
+      text-decoration: underline;
+      text-decoration-color: var(--border-sand);
+      text-underline-offset: 3px;
+    }
+
+    /* =========================================================================
+       SCREEN 2: MENU SCREEN
+       ========================================================================= */
+    .menu-screen {
+      min-height: 100vh;
+      padding-bottom: 104px;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-sand);
+    }
+
+    .top-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      height: 60px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      min-height: 44px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-ink);
+      transition: background 0.14s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .back-btn .accent {
+      color: var(--crimson);
+    }
+
+    .lang-switch-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-md);
+      padding: 6px 10px;
+      min-height: 42px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mini-flag {
+      width: 24px;
+      aspect-ratio: 3 / 2;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    .mini-flag svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .lang-select {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-ink);
+      outline: none;
+      cursor: pointer;
+      padding-right: 2px;
+    }
+
+    .menu-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .menu-container {
+        padding: 22px 20px 28px;
+        gap: 28px;
+      }
+    }
+
+    /* Store Info Banner */
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 14px 16px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 14px;
+    }
+
+    @media (min-width: 640px) {
+      .info-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .info-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .info-val {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-ink);
+      margin-top: 2px;
+    }
+
+    .info-val.highlight {
+      color: var(--crimson);
+    }
+
+    .info-phone-row {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+    }
+
+    .info-phone-btn {
+      font-weight: 800;
+      color: var(--text-ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .info-phone-btn:hover {
+      color: var(--crimson);
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--border-sand);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--text-ink);
+    }
+
+    .section-count {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       MAIN MENU 4 ITEMS: STRICT 50:50 SPLIT CARD LAYOUT (MOBILE & DESKTOP)
+       ========================================================================= */
+    .main-menu-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 860px) {
+      .main-menu-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .split-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr; /* STRICT 50:50 SPLIT */
+      align-items: stretch;
+    }
+
+    .split-card.summer-card {
+      border-color: #F59E0B;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.14);
+    }
+
+    /* Left 50%: 1:1 Square Photo Box */
+    .card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #F4EFE6;
+      border-right: 1px solid var(--border-soft);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      align-self: stretch;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .svg-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+      background: #F6F1E7;
+    }
+
+    .svg-fallback svg {
+      width: 72%;
+      max-width: 124px;
+      height: auto;
+    }
+
+    .svg-fallback-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .media-badge-wrap {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      z-index: 2;
+    }
+
+    /* Right 50%: Menu Info, Price, Desc, Chips, Stepper */
+    .card-body {
+      padding: 10px 10px 10px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0; /* prevent grid overflow */
+    }
+
+    @media (min-width: 480px) {
+      .card-body {
+        padding: 14px;
+        gap: 8px;
+      }
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .badge-best {
+      background: var(--crimson);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(217, 56, 72, 0.35);
+    }
+
+    .badge-summer {
+      background: var(--amber);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.35);
+    }
+
+    .badge-hot {
+      background: var(--orange-soft);
+      color: var(--orange-text);
+    }
+
+    .badge-cold {
+      background: var(--sky-soft);
+      color: var(--sky-text);
+    }
+
+    .dish-name {
+      font-size: clamp(0.95rem, 3.6vw, 1.12rem);
+      font-weight: 900;
+      color: var(--text-ink);
+      line-height: 1.22;
+      word-break: keep-all;
+    }
+
+    .dish-sub {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .dish-desc {
+      font-size: clamp(0.72rem, 2.7vw, 0.82rem);
+      color: #544E46;
+      line-height: 1.38;
+      margin-top: 2px;
+      word-break: keep-all;
+    }
+
+    /* Bibimbap 7 Ingredient Chips */
+    .ing-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin-top: 4px;
+    }
+
+    .ing-chip {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: #464039;
+      background: var(--bg-hanji);
+      border: 1px solid var(--border-sand);
+      border-radius: 5px;
+      padding: 1.5px 5px;
+      line-height: 1.25;
+    }
+
+    .card-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-soft);
+      margin-top: auto;
+    }
+
+    .dish-price {
+      font-size: clamp(0.96rem, 3.8vw, 1.15rem);
+      font-weight: 900;
+      color: var(--text-ink);
+      letter-spacing: -0.02em;
+    }
+
+    /* Quantity Stepper */
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--bg-hanji);
+      border: 1px solid var(--border-sand);
+      border-radius: 10px;
+      padding: 2px;
+    }
+
+    .step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+      transition: background 0.12s ease, color 0.12s ease, transform 0.1s ease;
+    }
+
+    @media (min-width: 480px) {
+      .step-btn {
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    .step-btn:active {
+      transform: scale(0.9);
+    }
+
+    .step-minus {
+      color: #B4ACA2;
+    }
+
+    .step-minus.active {
+      background: #FFFFFF;
+      color: var(--text-ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .step-plus {
+      background: #FFFFFF;
+      color: var(--text-ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .step-plus:hover {
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    .step-qty {
+      min-width: 22px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--text-muted);
+    }
+
+    .step-qty.has-qty {
+      color: var(--crimson);
+    }
+
+    /* =========================================================================
+       EXTRAS & TAKEOUT COMPACT CARDS
+       ========================================================================= */
+    .extras-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .extras-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .extra-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .extra-info {
+      min-width: 0;
+    }
+
+    .extra-name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .extra-name {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-ink);
+    }
+
+    .extra-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .extra-desc {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .extra-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .extra-price {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--text-ink);
+    }
+
+    /* =========================================================================
+       COUNTRY OF ORIGIN CARD
+       ========================================================================= */
+    .origin-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 14px 16px;
+    }
+
+    .origin-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .origin-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-ink);
+    }
+
+    .origin-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+
+    @media (min-width: 560px) {
+      .origin-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .origin-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-hanji);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+    }
+
+    .origin-k {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .origin-v {
+      color: var(--text-ink);
+      font-weight: 800;
+    }
+
+    /* =========================================================================
+       FLOATING CART BAR
+       ========================================================================= */
+    .cart-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border-sand);
+      box-shadow: 0 -6px 24px rgba(31, 29, 26, 0.12);
+    }
+
+    .cart-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cart-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .cart-trash {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--bg-hanji);
+      border: 1px solid var(--border-sand);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cart-trash:hover {
+      color: var(--crimson);
+      border-color: var(--crimson);
+    }
+
+    .cart-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .cart-total {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--text-ink);
+    }
+
+    .cart-cta {
+      background: var(--crimson);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 12px 18px;
+      border-radius: 12px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(217, 56, 72, 0.3);
+      flex-shrink: 0;
+      transition: background 0.14s ease, transform 0.1s ease;
+    }
+
+    .cart-cta:hover {
+      background: var(--crimson-dark);
+    }
+
+    .cart-cta:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================================
+       SHOW TO STAFF MODAL (FULLSCREEN-STYLE LARGE KOREAN ORDER)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(20, 18, 16, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .order-modal {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      border-radius: 24px;
+      border: 2px solid var(--text-ink);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .order-modal-head {
+      background: var(--text-ink);
+      color: #FFFFFF;
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .order-modal-store {
+      font-size: 0.76rem;
+      font-weight: 700;
+      opacity: 0.72;
+    }
+
+    .order-modal-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .order-modal-sub {
+      font-size: 0.8rem;
+      opacity: 0.85;
+      margin-top: 3px;
+    }
+
+    .modal-close-x {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .order-modal-body {
+      padding: 10px 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .order-row {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-sand);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .order-row:last-child {
+      border-bottom: none;
+    }
+
+    .order-ko-main {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--text-ink);
+      line-height: 1.2;
+    }
+
+    .order-ko-main .qty-accent {
+      color: var(--crimson);
+    }
+
+    .order-sub-name {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .order-sub-price {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-ink);
+      white-space: nowrap;
+    }
+
+    .order-modal-foot {
+      background: var(--bg-hanji);
+      border-top: 2px solid var(--border-sand);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .order-total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .order-total-label {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--text-ink);
+    }
+
+    .order-total-val {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--crimson);
+    }
+
+    .order-foot-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-reset {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-sand);
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .btn-close {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--text-ink);
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       SCREEN 1: STATIC 10-LANGUAGE FLAG SELECTION SCREEN
+       ========================================================================= -->
+  <main id="screen-landing" class="landing-wrap">
+    <header class="brand-header">
+      <div class="brand-pill">
+        <span class="brand-dot"></span>
+        <span>GYEONGJU · TRADITIONAL NOODLES</span>
+      </div>
+      <h1 class="brand-title">신광<span class="accent">손</span>칼국수</h1>
+      <p class="brand-sub">SHINKWANG SON-KALGUKSU</p>
+      <p class="brand-prompt">언어를 선택해 주세요 · Please select your language</p>
+    </header>
+
+    <!-- Static HTML 10 Flag Buttons (2x5 Mobile / 5x2 Tablet & Desktop) -->
+    <section aria-label="Language Selection">
+      <div class="flag-grid">
+
+        <!-- 1. Korean (ko) -->
+        <button type="button" class="flag-btn" onclick="selectLang('ko')">
+          <div class="flag-frame">
+            <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="40" fill="#FFFFFF"/>
+              <g transform="translate(30,20)">
+                <circle r="9" fill="#CD2E3A"/>
+                <path d="M-9,0 A9,9 0 0,0 9,0 A4.5,4.5 0 0,0 0,0 A4.5,4.5 0 0,1 -9,0 Z" fill="#0047A0"/>
+              </g>
+              <g stroke="#111111" stroke-width="1.8">
+                <g transform="translate(14,10) rotate(-33)">
+                  <line x1="-5" y1="-3" x2="5" y2="-3"/><line x1="-5" y1="0" x2="5" y2="0"/><line x1="-5" y1="3" x2="5" y2="3"/>
+                </g>
+                <g transform="translate(46,30) rotate(-33)">
+                  <line x1="-5" y1="-3" x2="-0.8" y2="-3"/><line x1="0.8" y1="-3" x2="5" y2="-3"/>
+                  <line x1="-5" y1="0" x2="-0.8" y2="0"/><line x1="0.8" y1="0" x2="5" y2="0"/>
+                  <line x1="-5" y1="3" x2="-0.8" y2="3"/><line x1="0.8" y1="3" x2="5" y2="3"/>
+                </g>
+                <g transform="translate(46,10) rotate(33)">
+                  <line x1="-5" y1="-3" x2="-0.8" y2="-3"/><line x1="0.8" y1="-3" x2="5" y2="-3"/>
+                  <line x1="-5" y1="0" x2="5" y2="0"/>
+                  <line x1="-5" y1="3" x2="-0.8" y2="3"/><line x1="0.8" y1="3" x2="5" y2="3"/>
+                </g>
+                <g transform="translate(14,30) rotate(33)">
+                  <line x1="-5" y1="-3" x2="5" y2="-3"/>
+                  <line x1="-5" y1="0" x2="-0.8" y2="0"/><line x1="0.8" y1="0" x2="5" y2="0"/>
+                  <line x1="-5" y1="3" x2="5" y2="3"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <div class="flag-native">한국어</div>
+            <div class="flag-sub">Korean</div>
+          </div>
+        </button>
+
+        <!-- 2. English (en) -->
+        <button type="button" class="flag-btn" onclick="selectLang('en')">
+          <div class="flag-frame">
+            <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="40" fill="#B22234"/>
+              <path d="M0 3.1h60M0 9.2h60M0 15.4h60M0 21.5h60M0 27.7h60M0 33.8h60" stroke="#FFF" stroke-width="3.1"/>
+              <rect width="26" height="21.5" fill="#3C3B6E"/>
+              <g fill="#FFF">
+                <circle cx="4.3" cy="3.6" r="1.1"/><circle cx="10.8" cy="3.6" r="1.1"/><circle cx="17.3" cy="3.6" r="1.1"/><circle cx="23.2" cy="3.6" r="1.1"/>
+                <circle cx="7.5" cy="7.2" r="1.1"/><circle cx="14" cy="7.2" r="1.1"/><circle cx="20.3" cy="7.2" r="1.1"/>
+                <circle cx="4.3" cy="10.8" r="1.1"/><circle cx="10.8" cy="10.8" r="1.1"/><circle cx="17.3" cy="10.8" r="1.1"/><circle cx="23.2" cy="10.8" r="1.1"/>
+                <circle cx="7.5" cy="14.4" r="1.1"/><circle cx="14" cy="14.4" r="1.1"/><circle cx="20.3" cy="14.4" r="1.1"/>
+                <circle cx="4.3" cy="18" r="1.1"/><circle cx="10.8" cy="18" r="1.1"/><circle cx="17.3" cy="18" r="1.1"/><circle cx="23.2" cy="18" r="1.1"/>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <div class="flag-native">English</div>
+            <div class="flag-sub">영어</div>
+          </div>
+        </button>
+
+        <!-- 3. Japanese (ja) -->
+        <button type="button" class="flag-btn" onclick="selectLang('ja')">
+          <div class="flag-frame">
+            <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="40" fill="#FFFFFF"/>
+              <circle cx="30" cy="20" r="11" fill="#BC002D"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flag-native">日本語</div>
+            <div class="flag-sub">Japanese</div>
+          </div>
+        </button>
+
+        <!-- 4. Chinese (zh) -->
+        <button type="button" class="flag-btn" onclick="selectLang('zh')">
+          <div class="flag-frame">
+            <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="40" fill="#DE2910"/>
+              <polygon points="10,6 11.4,10.3 15.9,10.3 12.2,13 13.6,17.3 10,14.6 6.4,17.3 7.8,13 4.1,10.3 8.6,10.3" fill="#FFDE00"/>
+              <circle cx="19" cy="5.5" r="1.3" fill="#FFDE00"/>
+              <circle cx="22" cy="9.5" r="1.3" fill="#FFDE00"/>
+              <circle cx="22" cy="14.5" r="1.3" fill="#FFDE00"/>
+              <circle cx="19" cy="18.5" r="1.3" fill="#FFDE00"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flag-native">中文</div>
+            <div class="flag-sub">Chinese</div>
+          </div>
+        </button>
+
+        <!-- 5. Vietnamese (vi) -->
+        <button type="button" class="flag-btn" onclick="selectLang('vi')">
+          <div class="flag-frame">
+            <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="40" fill="#DA251D"/>
+              <polygon points="30,9 32.8,17.6 41.8,17.6 34.5,22.9 37.3,31.5 30,26.2 22.7,31.5 25.5,22.9 18.2,17.6 27.2,17.6" fill="#FFFF00"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flag-native">Tiếng Việt</div>
+            <div class="flag-sub">Vietnamese</div>
+          </div>
+        </button>
+
+        <!-- 6. Thai (th) -->
+        <button type="button" class="flag-btn" onclick="selectLang('th')">
+          <div class="flag-frame">
+            <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="6.67" y="0" fill="#A51931"/>
+              <rect width="60" height="6.67" y="6.67" fill="#F4F5F8"/>
+              <rect width="60" height="13.33" y="13.33" fill="#2D2A4A"/>
+              <rect width="60" height="6.67" y="26.67" fill="#F4F5F8"/>
+              <rect width="60" height="6.67" y="33.33" fill="#A51931"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flag-native">ภาษาไทย</div>
+            <div class="flag-sub">Thai</div>
+          </div>
+        </button>
+
+        <!-- 7. Russian (ru) -->
+        <button type="button" class="flag-btn" onclick="selectLang('ru')">
+          <div class="flag-frame">
+            <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="13.34" y="0" fill="#FFFFFF"/>
+              <rect width="60" height="13.34" y="13.33" fill="#0039A6"/>
+              <rect width="60" height="13.34" y="26.66" fill="#D52B1E"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flag-native">Русский</div>
+            <div class="flag-sub">Russian</div>
+          </div>
+        </button>
+
+        <!-- 8. Uzbek (uz) -->
+        <button type="button" class="flag-btn" onclick="selectLang('uz')">
+          <div class="flag-frame">
+            <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="12.5" y="0" fill="#0099B5"/>
+              <rect width="60" height="1.2" y="12.5" fill="#CE1126"/>
+              <rect width="60" height="12.6" y="13.7" fill="#FFFFFF"/>
+              <rect width="60" height="1.2" y="26.3" fill="#CE1126"/>
+              <rect width="60" height="12.5" y="27.5" fill="#1EB53A"/>
+              <circle cx="9.5" cy="6.2" r="3.8" fill="#FFFFFF"/>
+              <circle cx="11" cy="6.2" r="3.3" fill="#0099B5"/>
+              <g fill="#FFFFFF">
+                <circle cx="16.5" cy="4" r="0.9"/><circle cx="19.5" cy="4" r="0.9"/><circle cx="22.5" cy="4" r="0.9"/>
+                <circle cx="15" cy="7" r="0.9"/><circle cx="18" cy="7" r="0.9"/><circle cx="21" cy="7" r="0.9"/><circle cx="24" cy="7" r="0.9"/>
+                <circle cx="13.5" cy="10" r="0.9"/><circle cx="16.5" cy="10" r="0.9"/><circle cx="19.5" cy="10" r="0.9"/><circle cx="22.5" cy="10" r="0.9"/><circle cx="25.5" cy="10" r="0.9"/>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <div class="flag-native">O'zbek</div>
+            <div class="flag-sub">Uzbek</div>
+          </div>
+        </button>
+
+        <!-- 9. Filipino (tl) -->
+        <button type="button" class="flag-btn" onclick="selectLang('tl')">
+          <div class="flag-frame">
+            <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="20" y="0" fill="#0038A8"/>
+              <rect width="60" height="20" y="20" fill="#CE1126"/>
+              <polygon points="0,0 26,20 0,40" fill="#FFFFFF"/>
+              <circle cx="9.5" cy="20" r="4.2" fill="#FCD116"/>
+              <circle cx="3.2" cy="5.5" r="1.4" fill="#FCD116"/>
+              <circle cx="3.2" cy="34.5" r="1.4" fill="#FCD116"/>
+              <circle cx="21" cy="20" r="1.4" fill="#FCD116"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flag-native">Filipino</div>
+            <div class="flag-sub">Tagalog</div>
+          </div>
+        </button>
+
+        <!-- 10. Hindi (hi) -->
+        <button type="button" class="flag-btn" onclick="selectLang('hi')">
+          <div class="flag-frame">
+            <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="13.34" y="0" fill="#FF9933"/>
+              <rect width="60" height="13.34" y="13.33" fill="#FFFFFF"/>
+              <rect width="60" height="13.34" y="26.66" fill="#138808"/>
+              <circle cx="30" cy="20" r="4.8" fill="none" stroke="#000080" stroke-width="1.2"/>
+              <circle cx="30" cy="20" r="1.2" fill="#000080"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flag-native">हिन्दी</div>
+            <div class="flag-sub">Hindi</div>
+          </div>
+        </button>
+
+      </div>
+    </section>
+
+    <footer class="landing-footer">
+      <div class="hours-line">13:00 - 02:00 / Break 15:00 - 17:00 / Last Order 01:30 / Closed Tue</div>
+      <div><a class="phone-link" href="tel:0547438439">054-743-8439</a></div>
+    </footer>
+  </main>
+
+  <!-- =========================================================================
+       SCREEN 2: MULTILINGUAL MENU SCREEN
+       ========================================================================= -->
+  <div id="screen-menu" class="menu-screen hidden">
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <button type="button" class="back-btn" onclick="goToLanding()" aria-label="Back to language selection">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+          <span>신광<span class="accent">손</span>칼국수</span>
+        </button>
+
+        <div class="lang-switch-wrap">
+          <span id="nav-flag" class="mini-flag"></span>
+          <select id="lang-dropdown" class="lang-select" onchange="selectLang(this.value)" aria-label="Change language">
+            <option value="ko">한국어</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="th">ภาษาไทย</option>
+            <option value="ru">Русский</option>
+            <option value="uz">O'zbek</option>
+            <option value="tl">Filipino</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main class="menu-container">
+      <!-- Store Info -->
+      <section id="store-info-card" class="info-card"></section>
+
+      <!-- Main Menu (50:50 Split Cards) -->
+      <section>
+        <div class="section-head">
+          <h2 id="title-mains" class="section-title">메인 메뉴</h2>
+          <span class="section-count">4</span>
+        </div>
+        <div id="main-menu-list" class="main-menu-list"></div>
+      </section>
+
+      <!-- Extras & Takeout -->
+      <section>
+        <div class="section-head">
+          <h2 id="title-extras" class="section-title">추가 및 포장</h2>
+          <span class="section-count">3</span>
+        </div>
+        <div id="extras-grid" class="extras-grid"></div>
+      </section>
+
+      <!-- Country of Origin -->
+      <section id="origin-card" class="origin-card"></section>
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       FLOATING CART BAR
+       ========================================================================= -->
+  <div id="cart-bar" class="cart-bar hidden">
+    <div class="cart-bar-inner">
+      <div class="cart-left">
+        <button type="button" class="cart-trash" onclick="resetOrder()" aria-label="Reset order">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+            <path d="M10 11v6"/><path d="M14 11v6"/>
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+          </svg>
+        </button>
+        <div>
+          <div id="cart-count" class="cart-count">0</div>
+          <div id="cart-total" class="cart-total">0원</div>
+        </div>
+      </div>
+
+      <button type="button" class="cart-cta" onclick="openOrderModal()">
+        <span id="cart-cta-text">사장님께 보여주기</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SHOW ORDER TO STAFF MODAL
+       ========================================================================= -->
+  <div id="modal-order" class="modal-backdrop hidden" onclick="if(event.target===this) closeOrderModal()">
+    <div class="order-modal" role="dialog" aria-modal="true">
+      <div class="order-modal-head">
+        <div>
+          <div class="order-modal-store">신광손칼국수</div>
+          <div class="order-modal-title">사장님, 이렇게 주문할게요!</div>
+          <div id="order-modal-sub" class="order-modal-sub"></div>
+        </div>
+        <button type="button" class="modal-close-x" onclick="closeOrderModal()" aria-label="Close">×</button>
+      </div>
+
+      <div id="order-modal-body" class="order-modal-body"></div>
+
+      <div class="order-modal-foot">
+        <div class="order-total-row">
+          <span class="order-total-label">총 합계</span>
+          <span id="order-modal-total" class="order-total-val">0원</span>
+        </div>
+        <div class="order-foot-btns">
+          <button type="button" id="btn-order-reset" class="btn-reset" onclick="resetOrder(); closeOrderModal();">주문 초기화</button>
+          <button type="button" id="btn-order-close" class="btn-close" onclick="closeOrderModal()">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       PURE VANILLA JAVASCRIPT (10 LANGUAGES DATA + RENDERING + CART)
+       ========================================================================= -->
+  <script>
+    var MINI_FLAGS = {
+      ko: '<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#FFF"/><g transform="translate(30,20)"><circle r="9" fill="#CD2E3A"/><path d="M-9,0 A9,9 0 0,0 9,0 A4.5,4.5 0 0,0 0,0 A4.5,4.5 0 0,1 -9,0 Z" fill="#0047A0"/></g></svg>',
+      en: '<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#B22234"/><path d="M0 4h60M0 12h60M0 20h60M0 28h60M0 36h60" stroke="#FFF" stroke-width="3.2"/><rect width="26" height="22" fill="#3C3B6E"/></svg>',
+      ja: '<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#FFF"/><circle cx="30" cy="20" r="11" fill="#BC002D"/></svg>',
+      zh: '<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#DE2910"/><polygon points="10,6 11.4,10.3 15.9,10.3 12.2,13 13.6,17.3 10,14.6 6.4,17.3 7.8,13 4.1,10.3 8.6,10.3" fill="#FFDE00"/></svg>',
+      vi: '<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#DA251D"/><polygon points="30,9 32.8,17.6 41.8,17.6 34.5,22.9 37.3,31.5 30,26.2 22.7,31.5 25.5,22.9 18.2,17.6 27.2,17.6" fill="#FFFF00"/></svg>',
+      th: '<svg viewBox="0 0 60 40"><rect width="60" height="6.7" y="0" fill="#A51931"/><rect width="60" height="6.7" y="6.7" fill="#F4F5F8"/><rect width="60" height="13.3" y="13.3" fill="#2D2A4A"/><rect width="60" height="6.7" y="26.7" fill="#F4F5F8"/><rect width="60" height="6.7" y="33.3" fill="#A51931"/></svg>',
+      ru: '<svg viewBox="0 0 60 40"><rect width="60" height="13.4" y="0" fill="#FFF"/><rect width="60" height="13.4" y="13.3" fill="#0039A6"/><rect width="60" height="13.4" y="26.6" fill="#D52B1E"/></svg>',
+      uz: '<svg viewBox="0 0 60 40"><rect width="60" height="12.5" y="0" fill="#0099B5"/><rect width="60" height="1.2" y="12.5" fill="#CE1126"/><rect width="60" height="12.6" y="13.7" fill="#FFF"/><rect width="60" height="1.2" y="26.3" fill="#CE1126"/><rect width="60" height="12.5" y="27.5" fill="#1EB53A"/></svg>',
+      tl: '<svg viewBox="0 0 60 40"><rect width="60" height="20" y="0" fill="#0038A8"/><rect width="60" height="20" y="20" fill="#CE1126"/><polygon points="0,0 26,20 0,40" fill="#FFF"/><circle cx="9.5" cy="20" r="4.2" fill="#FCD116"/></svg>',
+      hi: '<svg viewBox="0 0 60 40"><rect width="60" height="13.4" y="0" fill="#FF9933"/><rect width="60" height="13.4" y="13.3" fill="#FFF"/><rect width="60" height="13.4" y="26.6" fill="#138808"/><circle cx="30" cy="20" r="4.5" fill="none" stroke="#000080" stroke-width="1.2"/></svg>'
+    };
+
+    var FOOD_SVGS = {
+      kalguksu: '<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#EFE7DA"/><path d="M20 58C20 82 38 96 60 96C82 96 100 82 100 58H20Z" fill="#DFD3C3" stroke="#7A6B5D" stroke-width="2.5"/><ellipse cx="60" cy="58" rx="40" ry="12" fill="#F9EBC8" stroke="#7A6B5D" stroke-width="2.5"/><path d="M34 57C43 51 51 63 60 56C69 49 77 62 86 56" stroke="#E5C17B" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="55" r="4.5" fill="#6AA84F"/><circle cx="74" cy="57" r="4" fill="#374151"/><path d="M46 37C46 30 50 30 50 23M60 35C60 28 64 28 64 21M74 37C74 30 78 30 78 23" stroke="#D93848" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/></svg>',
+      bibimbap: '<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#EFE7DA"/><path d="M20 58C20 82 38 96 60 96C82 96 100 82 100 58H20Z" fill="#383431" stroke="#1F1D1A" stroke-width="2.5"/><ellipse cx="60" cy="58" rx="40" ry="13" fill="#FFFDF8" stroke="#1F1D1A" stroke-width="2.5"/><path d="M30 57C35 51 44 51 48 56" stroke="#EA580C" stroke-width="4.5" stroke-linecap="round"/><path d="M72 55C77 50 85 52 90 57" stroke="#16A34A" stroke-width="4.5" stroke-linecap="round"/><path d="M36 62C42 66 50 66 54 62" stroke="#15803D" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="57" r="10.5" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/><circle cx="60" cy="57" r="5.2" fill="#F59E0B"/><circle cx="72" cy="63" r="4" fill="#D93848"/></svg>',
+      janchi: '<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#EFE7DA"/><path d="M20 58C20 82 38 96 60 96C82 96 100 82 100 58H20Z" fill="#DFD3C3" stroke="#7A6B5D" stroke-width="2.5"/><ellipse cx="60" cy="58" rx="40" ry="12" fill="#F5DFB0" stroke="#7A6B5D" stroke-width="2.5"/><path d="M32 58H88M36 62H84" stroke="#FFFDF5" stroke-width="2.2" stroke-linecap="round"/><circle cx="60" cy="56" r="5.5" fill="#B91C1C"/><circle cx="48" cy="59" r="3" fill="#16A34A"/><path d="M52 36C52 29 56 29 56 22M68 36C68 29 72 29 72 22" stroke="#D93848" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/></svg>',
+      kongguksu: '<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#E6F4FE"/><path d="M20 58C20 82 38 96 60 96C82 96 100 82 100 58H20Z" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/><ellipse cx="60" cy="58" rx="40" ry="12" fill="#FEFCE8" stroke="#0284C7" stroke-width="2.5"/><ellipse cx="60" cy="57" rx="9" ry="6" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/><circle cx="60" cy="57" r="3.4" fill="#F59E0B"/><circle cx="45" cy="59" r="1.5" fill="#1F2937"/><circle cx="75" cy="59" r="1.5" fill="#1F2937"/><path d="M60 22V36M53 29H67" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round"/></svg>'
+    };
+
+    var MENU = {
+      mains: [
+        { id: "kalguksu", ko: "손칼국수", en: "Hand-Cut Noodle Soup", price: 7000, img: "./images/kalguksu.jpg", mediaBadge: "best", temp: "hot" },
+        { id: "bibimbap", ko: "비빔밥", en: "Bibimbap", price: 7000, img: "./images/bibimbap.jpg", mediaBadge: "best", temp: null, hasIng: true },
+        { id: "janchi", ko: "잔치국수", en: "Warm Banquet Noodles", price: 7000, img: "./images/janchi.jpg", mediaBadge: null, temp: "hot" },
+        { id: "kongguksu", ko: "냉콩국수", en: "Cold Soybean Noodles", price: 8000, img: "./images/kongguksu.jpg", mediaBadge: "summer", temp: "cold" }
+      ],
+      extras: [
+        { id: "rice", ko: "공기밥", en: "Steamed Rice", price: 1500 },
+        { id: "drink", ko: "음료", en: "Soft Drink", price: 1500 },
+        { id: "takeout", ko: "포장", en: "Takeout Fee", price: 1000 }
+      ]
+    };
+
+    var I18N = {
+      ko: {
+        hoursLabel: "영업시간", hoursVal: "수–월 13:00 - 02:00",
+        breakLabel: "브레이크타임", breakVal: "15:00 - 17:00",
+        lastLabel: "마지막 주문", lastVal: "01:30",
+        closedLabel: "정기휴무", closedVal: "매주 화요일",
+        phoneLabel: "전화번호",
+        mainsTitle: "메인 메뉴", extrasTitle: "추가 및 포장", originTitle: "원산지 표기",
+        badges: { best: "대표", hot: "따뜻함", cold: "차가움", summer: "여름 한정" },
+        bibimbapIng: ["콩나물", "시금치", "부추", "무채", "김", "곰피", "계란후라이"],
+        items: {
+          kalguksu: { name: "손칼국수", desc: "손반죽과 손으로 직접 민 칼국수입니다. 주문 후 직접 만들어 시간이 조금 소요됩니다." },
+          bibimbap: { name: "비빔밥", desc: "신선한 야채와 바다 해초 곰피를 곁들인 비빔밥입니다." },
+          janchi: { name: "잔치국수", desc: "깔끔한 따뜻한 육수에 얇은 소면, 오이, 김가루, 양념장을 올린 국수입니다." },
+          kongguksu: { name: "냉콩국수", desc: "진하고 고소한 차가운 콩국물에 면과 오이, 삶은 계란을 올린 여름 별미입니다." },
+          rice: { name: "공기밥", desc: "갓 지은 따뜻한 국내산 쌀밥" },
+          drink: { name: "음료", desc: "시원한 음료" },
+          takeout: { name: "포장", desc: "포장 용기 추가 비용" }
+        },
+        origin: [
+          { k: "쌀", v: "국내산" },
+          { k: "배추김치", v: "국내산" },
+          { k: "고춧가루", v: "국내산" },
+          { k: "콩국수 콩", v: "중국산" }
+        ],
+        countText: "개 선택",
+        cta: "사장님께 보여주기",
+        modalSub: "선택하신 메뉴를 사장님께 보여주세요",
+        reset: "주문 초기화",
+        close: "닫기"
+      },
+      en: {
+        hoursLabel: "Hours", hoursVal: "Wed–Mon 13:00 - 02:00",
+        breakLabel: "Break Time", breakVal: "15:00 - 17:00",
+        lastLabel: "Last Order", lastVal: "01:30",
+        closedLabel: "Closed", closedVal: "Every Tuesday",
+        phoneLabel: "Phone",
+        mainsTitle: "Main Menu", extrasTitle: "Extras & Takeout", originTitle: "Country of Origin",
+        badges: { best: "Signature", hot: "Hot", cold: "Cold", summer: "Summer Only" },
+        bibimbapIng: ["Bean sprouts", "Spinach", "Chives", "Radish", "Seaweed", "Gompi kelp", "Fried egg"],
+        items: {
+          kalguksu: { name: "Hand-Cut Noodle Soup", desc: "Hand-kneaded and hand-rolled knife-cut noodles. Made fresh to order, so preparation takes a little time." },
+          bibimbap: { name: "Bibimbap", desc: "Mixed rice topped with fresh vegetables and chewy gompi sea kelp." },
+          janchi: { name: "Warm Banquet Noodles", desc: "Thin wheat noodles in a clean warm broth with cucumber, seaweed, and seasoned sauce." },
+          kongguksu: { name: "Cold Soybean Noodles", desc: "Summer specialty. Rich, nutty chilled soybean soup with noodles, cucumber, and boiled egg." },
+          rice: { name: "Steamed Rice", desc: "Warm Korean white rice" },
+          drink: { name: "Soft Drink", desc: "Chilled canned drink" },
+          takeout: { name: "Takeout", desc: "Takeout container fee" }
+        },
+        origin: [
+          { k: "Rice", v: "Korea" },
+          { k: "Cabbage Kimchi", v: "Korea" },
+          { k: "Red Chili Powder", v: "Korea" },
+          { k: "Soybeans", v: "China" }
+        ],
+        countText: "items",
+        cta: "Show to Staff",
+        modalSub: "Please show this screen to the staff",
+        reset: "Reset Order",
+        close: "Close"
+      },
+      ja: {
+        hoursLabel: "営業時間", hoursVal: "水–月 13:00 - 02:00",
+        breakLabel: "ブレイクタイム", breakVal: "15:00 - 17:00",
+        lastLabel: "ラストオーダー", lastVal: "01:30",
+        closedLabel: "定休日", closedVal: "毎週火曜日",
+        phoneLabel: "電話番号",
+        mainsTitle: "メインメニュー", extrasTitle: "追加・お持ち帰り", originTitle: "原産地表示",
+        badges: { best: "代表", hot: "温かい", cold: "冷たい", summer: "夏季限定" },
+        bibimbapIng: ["豆もやし", "ほうれん草", "ニラ", "大根", "海苔", "ゴンピ(海藻)", "目玉焼き"],
+        items: {
+          kalguksu: { name: "手打ちカルグクス", desc: "手ごね・手延べの麺です。ご注文後に作るため少しお時間をいただきます。" },
+          bibimbap: { name: "ビビンバ", desc: "新鮮な野菜と海藻ゴンピを添えたビビンバです。" },
+          janchi: { name: "チャンチグクス", desc: "あっさりした温かいだしに素麺、きゅうり、海苔、特製ダレをのせた麺です。" },
+          kongguksu: { name: "冷たいコングクス", desc: "濃厚で香ばしい冷たい豆乳スープに麺、きゅうり、ゆで卵をのせた夏の味覚です。" },
+          rice: { name: "ライス", desc: "炊きたての白ご飯" },
+          drink: { name: "ドリンク", desc: "冷たいお飲み物" },
+          takeout: { name: "お持ち帰り", desc: "テイクアウト容器代" }
+        },
+        origin: [
+          { k: "米", v: "韓国産" },
+          { k: "白菜キムチ", v: "韓国産" },
+          { k: "唐辛子粉", v: "韓国産" },
+          { k: "大豆", v: "中国産" }
+        ],
+        countText: "点選択",
+        cta: "店員に見せる",
+        modalSub: "この画面を店員にお見せください",
+        reset: "リセット",
+        close: "閉じる"
+      },
+      zh: {
+        hoursLabel: "营业时间", hoursVal: "周三–周一 13:00 - 02:00",
+        breakLabel: "午休时间", breakVal: "15:00 - 17:00",
+        lastLabel: "最后点单", lastVal: "01:30",
+        closedLabel: "定期休息", closedVal: "每周二",
+        phoneLabel: "电话",
+        mainsTitle: "主食菜单", extrasTitle: "加点与打包", originTitle: "原产地标识",
+        badges: { best: "招牌", hot: "热食", cold: "冷食", summer: "夏季限定" },
+        bibimbapIng: ["豆芽", "菠菜", "韭菜", "萝卜丝", "紫菜", "贡皮海藻", "煎蛋"],
+        items: {
+          kalguksu: { name: "手工刀切面", desc: "手工揉面擀制的刀切面，现点现做，需要稍作等待。" },
+          bibimbap: { name: "韩式拌饭", desc: "搭配新鲜蔬菜与爽口海藻贡皮的韩式拌饭。" },
+          janchi: { name: "宴会面", desc: "清爽热汤配细面、黄瓜丝、海苔和特制调味酱。" },
+          kongguksu: { name: "冰镇豆浆面", desc: "浓郁香醇的冰豆浆汤配面条、黄瓜和水煮蛋，夏季限定美味。" },
+          rice: { name: "白米饭", desc: "热腾腾的韩国米饭" },
+          drink: { name: "饮料", desc: "冰镇饮料" },
+          takeout: { name: "打包", desc: "打包餐盒费用" }
+        },
+        origin: [
+          { k: "大米", v: "韩国产" },
+          { k: "白菜泡菜", v: "韩国产" },
+          { k: "辣椒粉", v: "韩国产" },
+          { k: "大豆", v: "中国产" }
+        ],
+        countText: "份已选",
+        cta: "向店员出示",
+        modalSub: "请向店员出示此页面",
+        reset: "清空订单",
+        close: "关闭"
+      },
+      vi: {
+        hoursLabel: "Giờ mở cửa", hoursVal: "T4–T2 13:00 - 02:00",
+        breakLabel: "Giờ nghỉ", breakVal: "15:00 - 17:00",
+        lastLabel: "Nhận món cuối", lastVal: "01:30",
+        closedLabel: "Ngày nghỉ", closedVal: "Thứ Ba hàng tuần",
+        phoneLabel: "Điện thoại",
+        mainsTitle: "Món Chính", extrasTitle: "Thêm & Mang Về", originTitle: "Xuất Xứ Nguyên Liệu",
+        badges: { best: "Đặc sản", hot: "Nóng", cold: "Lạnh", summer: "Chỉ mùa hè" },
+        bibimbapIng: ["Giá đỗ", "Rau chân vịt", "Hẹ", "Củ cải", "Rong biển", "Tảo gompi", "Trứng ốp la"],
+        items: {
+          kalguksu: { name: "Mì Cắt Thủ Công", desc: "Mì nhào và cán bằng tay. Làm mới khi gọi nên cần chờ một chút." },
+          bibimbap: { name: "Cơm Trộn Bibimbap", desc: "Cơm trộn với rau củ tươi và tảo biển gompi giòn." },
+          janchi: { name: "Mì Nước Truyền Thống", desc: "Mì sợi mảnh trong nước dùng nóng thanh, kèm dưa leo, rong biển và sốt." },
+          kongguksu: { name: "Mì Sữa Đậu Nành Lạnh", desc: "Món đặc biệt mùa hè với nước đậu nành lạnh béo ngậy, dưa leo và trứng luộc." },
+          rice: { name: "Cơm Trắng", desc: "Cơm trắng nóng" },
+          drink: { name: "Nước Ngọt", desc: "Đồ uống ướp lạnh" },
+          takeout: { name: "Mang Về", desc: "Phí hộp đựng mang về" }
+        },
+        origin: [
+          { k: "Gạo", v: "Hàn Quốc" },
+          { k: "Kimchi cải thảo", v: "Hàn Quốc" },
+          { k: "Bột ớt", v: "Hàn Quốc" },
+          { k: "Đậu nành", v: "Trung Quốc" }
+        ],
+        countText: "món",
+        cta: "Đưa Nhân Viên Xem",
+        modalSub: "Vui lòng đưa màn hình này cho nhân viên",
+        reset: "Chọn lại",
+        close: "Đóng"
+      },
+      th: {
+        hoursLabel: "เวลาเปิดบริการ", hoursVal: "พุธ–จันทร์ 13:00 - 02:00",
+        breakLabel: "เวลาพัก", breakVal: "15:00 - 17:00",
+        lastLabel: "ออเดอร์สุดท้าย", lastVal: "01:30",
+        closedLabel: "วันหยุด", closedVal: "ทุกวันอังคาร",
+        phoneLabel: "โทรศัพท์",
+        mainsTitle: "เมนูหลัก", extrasTitle: "เพิ่มเติมและกลับบ้าน", originTitle: "แหล่งที่มาของวัตถุดิบ",
+        badges: { best: "แนะนำ", hot: "ร้อน", cold: "เย็น", summer: "เฉพาะฤดูร้อน" },
+        bibimbapIng: ["ถั่วงอก", "ผักโขม", "กุยช่าย", "หัวไชเท้า", "สาหร่าย", "สาหร่ายกอมพี", "ไข่ดาว"],
+        items: {
+          kalguksu: { name: "คัลกุกซูเส้นทำมือ", desc: "บะหมี่นวดและรีดด้วยมือ ทำสดใหม่ตามสั่งจึงอาจใช้เวลาสักครู่" },
+          bibimbap: { name: "บิบิมบับ", desc: "ข้าวยำเกาหลีเสิร์ฟพร้อมผักสดและสาหร่ายทะเลกอมพี" },
+          janchi: { name: "จันชีกุกซู", desc: "เส้นบะหมี่เล็กในน้ำซุปร้อนใส พร้อมแตงกวา สาหร่าย และซอสปรุงรส" },
+          kongguksu: { name: "กงกุกซูเย็น", desc: "เมนูพิเศษฤดูร้อน บะหมี่ในน้ำซุปถั่วเหลืองเย็นเข้มข้น พร้อมแตงกวาและไข่ต้ม" },
+          rice: { name: "ข้าวสวย", desc: "ข้าวสวยร้อนๆ" },
+          drink: { name: "เครื่องดื่ม", desc: "เครื่องดื่มเย็น" },
+          takeout: { name: "กลับบ้าน", desc: "ค่ากล่องกลับบ้าน" }
+        },
+        origin: [
+          { k: "ข้าว", v: "เกาหลี" },
+          { k: "กิมจิ", v: "เกาหลี" },
+          { k: "พริกป่น", v: "เกาหลี" },
+          { k: "ถั่วเหลือง", v: "จีน" }
+        ],
+        countText: "รายการ",
+        cta: "แสดงให้พนักงานดู",
+        modalSub: "กรุณาแสดงหน้าจอนี้ให้พนักงานดู",
+        reset: "ล้างรายการ",
+        close: "ปิด"
+      },
+      ru: {
+        hoursLabel: "Часы работы", hoursVal: "Ср–Пн 13:00 - 02:00",
+        breakLabel: "Перерыв", breakVal: "15:00 - 17:00",
+        lastLabel: "Последний заказ", lastVal: "01:30",
+        closedLabel: "Выходной", closedVal: "Каждый вторник",
+        phoneLabel: "Телефон",
+        mainsTitle: "Основные блюда", extrasTitle: "Добавки и с собой", originTitle: "Происхождение продуктов",
+        badges: { best: "Хит", hot: "Горячее", cold: "Холодное", summer: "Только летом" },
+        bibimbapIng: ["Ростки сои", "Шпинат", "Джусай", "Редька", "Водоросли", "Компи", "Яйцо"],
+        items: {
+          kalguksu: { name: "Кальгуксу", desc: "Лапша ручной работы. Готовится по заказу, нужно немного подождать." },
+          bibimbap: { name: "Пибимпап", desc: "Рис со свежими овощами и морской капустой компи." },
+          janchi: { name: "Чанчи-гуксу", desc: "Тонкая лапша в горячем бульоне с огурцом, водорослями и соусом." },
+          kongguksu: { name: "Конгуксу", desc: "Летнее блюдо: лапша в густом холодном соевом супе с огурцом и яйцом." },
+          rice: { name: "Рис", desc: "Порция белого риса" },
+          drink: { name: "Напиток", desc: "Охлаждённый напиток" },
+          takeout: { name: "С собой", desc: "Плата за контейнер" }
+        },
+        origin: [
+          { k: "Рис", v: "Корея" },
+          { k: "Кимчи", v: "Корея" },
+          { k: "Красный перец", v: "Корея" },
+          { k: "Соя", v: "Китай" }
+        ],
+        countText: "шт.",
+        cta: "Показать персоналу",
+        modalSub: "Пожалуйста, покажите этот экран персоналу",
+        reset: "Сбросить",
+        close: "Закрыть"
+      },
+      uz: {
+        hoursLabel: "Ish vaqti", hoursVal: "Chor–Du 13:00 - 02:00",
+        breakLabel: "Tanaffus", breakVal: "15:00 - 17:00",
+        lastLabel: "Oxirgi buyurtma", lastVal: "01:30",
+        closedLabel: "Dam olish", closedVal: "Har seshanba",
+        phoneLabel: "Telefon",
+        mainsTitle: "Asosiy Taomlar", extrasTitle: "Qo'shimcha va Olib Ketish", originTitle: "Mahsulotlar Kelib Chiqishi",
+        badges: { best: "Eng zo'r", hot: "Issiq", cold: "Sovuq", summer: "Faqat yozda" },
+        bibimbapIng: ["Soya novdasi", "Ismaloq", "Jusay", "Turp", "Dengiz o'ti", "Gompi", "Tuxum"],
+        items: {
+          kalguksu: { name: "Qo'l Kalguksu", desc: "Qo'lda qorilgan lag'mon. Buyurtma bo'yicha tayyorlanadi, biroz vaqt oladi." },
+          bibimbap: { name: "Bibimbap", desc: "Yangi sabzavotlar va gompi dengiz karami qo'shilgan bibimbap." },
+          janchi: { name: "Janchi Guksu", desc: "Issiq sho'rvada yupqa lag'mon, bodring, dengiz o'ti va sous bilan." },
+          kongguksu: { name: "Sovuq Kongguksu", desc: "Yozgi taom: sovuq soya sho'rvasida lag'mon, bodring va qaynatilgan tuxum." },
+          rice: { name: "Oq Guruch", desc: "Issiq oq guruch" },
+          drink: { name: "Ichimlik", desc: "Sovuq ichimlik" },
+          takeout: { name: "Olib ketish", desc: "Idish uchun qo'shimcha haq" }
+        },
+        origin: [
+          { k: "Guruch", v: "Koreya" },
+          { k: "Kimchi", v: "Koreya" },
+          { k: "Qalampir kukuni", v: "Koreya" },
+          { k: "Soya", v: "Xitoy" }
+        ],
+        countText: "ta",
+        cta: "Xodimga ko'rsatish",
+        modalSub: "Ushbu ekranni xodimga ko'rsating",
+        reset: "Tozalash",
+        close: "Yopish"
+      },
+      tl: {
+        hoursLabel: "Oras ng Bukas", hoursVal: "Miy–Lun 13:00 - 02:00",
+        breakLabel: "Break Time", breakVal: "15:00 - 17:00",
+        lastLabel: "Last Order", lastVal: "01:30",
+        closedLabel: "Sarado", closedVal: "Tuwing Martes",
+        phoneLabel: "Telepono",
+        mainsTitle: "Pangunahing Menu", extrasTitle: "Dagdag at Takeout", originTitle: "Pinagmulan ng Sangkap",
+        badges: { best: "Signature", hot: "Mainit", cold: "Malamig", summer: "Tag-init lang" },
+        bibimbapIng: ["Toge", "Spinach", "Kutsay", "Labanos", "Seaweed", "Gompi kelp", "Itlog"],
+        items: {
+          kalguksu: { name: "Handmade Kalguksu", desc: "Mano-manong ginawang noodles. Ginagawa kapag nag-order kaya may kaunting hintay." },
+          bibimbap: { name: "Bibimbap", desc: "Kanin na may sariwang gulay at gompi sea kelp." },
+          janchi: { name: "Janchi Guksu", desc: "Manipis na noodles sa mainit na sabaw na may pipino, seaweed, at sarsa." },
+          kongguksu: { name: "Cold Soybean Noodles", desc: "Pang-tag-init: malamig na sabaw ng soybean na may noodles, pipino, at itlog." },
+          rice: { name: "Kanin", desc: "Mainit na puting kanin" },
+          drink: { name: "Inumin", desc: "Malamig na inumin" },
+          takeout: { name: "Takeout", desc: "Bayad sa lalagyan" }
+        },
+        origin: [
+          { k: "Bigas", v: "Korea" },
+          { k: "Kimchi", v: "Korea" },
+          { k: "Red Pepper Powder", v: "Korea" },
+          { k: "Soybeans", v: "China" }
+        ],
+        countText: "napili",
+        cta: "Ipakita sa Staff",
+        modalSub: "Pakipakita ang screen na ito sa staff",
+        reset: "I-reset",
+        close: "Isara"
+      },
+      hi: {
+        hoursLabel: "समय", hoursVal: "बुध–सोम 13:00 - 02:00",
+        breakLabel: "ब्रेक टाइम", breakVal: "15:00 - 17:00",
+        lastLabel: "आखिरी ऑर्डर", lastVal: "01:30",
+        closedLabel: "बंद", closedVal: "हर मंगलवार",
+        phoneLabel: "फ़ोन",
+        mainsTitle: "मुख्य व्यंजन", extrasTitle: "अतिरिक्त और टेकआउट", originTitle: "सामग्री का मूल देश",
+        badges: { best: "लोकप्रिय", hot: "गरम", cold: "ठंडा", summer: "केवल गर्मियों में" },
+        bibimbapIng: ["अंकुरित बीन्स", "पालक", "लहसुन पत्ती", "मूली", "सीवीड", "गोम्पी", "तला अंडा"],
+        items: {
+          kalguksu: { name: "हैंडमेड कालगुकसु", desc: "हाथ से बने नूडल्स। ऑर्डर पर ताज़ा बनाया जाता है, थोड़ा समय लगता है।" },
+          bibimbap: { name: "बिबिम्बाप", desc: "ताज़ी सब्ज़ियों और गोम्पी समुद्री शैवाल के साथ चावल।" },
+          janchi: { name: "जांची गुकसु", desc: "हल्के गरम सूप में पतले नूडल्स, खीरा, सीवीड और सॉस के साथ।" },
+          kongguksu: { name: "ठंडे सोयाबीन नूडल्स", desc: "गर्मियों का विशेष: ठंडे सोयाबीन सूप में नूडल्स, खीरा और उबला अंडा।" },
+          rice: { name: "चावल", desc: "गरम सफेद चावल" },
+          drink: { name: "पेय", desc: "ठंडा पेय" },
+          takeout: { name: "टेकआउट", desc: "पैकिंग कंटेनर शुल्क" }
+        },
+        origin: [
+          { k: "चावल", v: "कोरिया" },
+          { k: "किमची", v: "कोरिया" },
+          { k: "लाल मिर्च पाउडर", v: "कोरिया" },
+          { k: "सोयाबीन", v: "चीन" }
+        ],
+        countText: "आइटम",
+        cta: "स्टाफ को दिखाएं",
+        modalSub: "कृपया यह स्क्रीन स्टाफ को दिखाएं",
+        reset: "रीसेट",
+        close: "बंद करें"
+      }
+    };
+
+    var currentLang = "ko";
+    var cart = {};
+
+    function formatPrice(amount, lang) {
+      var n = Number(amount).toLocaleString("en-US");
+      return lang === "ko" ? n + "원" : "₩" + n;
+    }
+
+    function formatKoWon(amount) {
+      return Number(amount).toLocaleString("en-US") + "원";
+    }
+
+    function getAllItems() {
+      return MENU.mains.concat(MENU.extras);
+    }
+
+    function selectLang(code) {
+      if (!I18N[code]) return;
+      currentLang = code;
+      document.documentElement.lang = code;
+      document.getElementById("screen-landing").classList.add("hidden");
+      document.getElementById("screen-menu").classList.remove("hidden");
+      document.getElementById("lang-dropdown").value = code;
+      document.getElementById("nav-flag").innerHTML = MINI_FLAGS[code];
+      renderMenu();
+      updateCartBar();
+      window.scrollTo(0, 0);
+    }
+
+    function goToLanding() {
+      document.getElementById("screen-menu").classList.add("hidden");
+      document.getElementById("cart-bar").classList.add("hidden");
+      document.getElementById("screen-landing").classList.remove("hidden");
+      window.scrollTo(0, 0);
+    }
+
+    function buildStepper(id) {
+      var qty = cart[id] || 0;
+      var minusClass = qty > 0 ? "step-btn step-minus active" : "step-btn step-minus";
+      var qtyClass = qty > 0 ? "step-qty has-qty" : "step-qty";
+      return '<div class="stepper">' +
+        '<button type="button" class="' + minusClass + '" onclick="updateQty(\'' + id + '\', -1)" aria-label="Decrease">−</button>' +
+        '<span class="' + qtyClass + '">' + qty + '</span>' +
+        '<button type="button" class="step-btn step-plus" onclick="updateQty(\'' + id + '\', 1)" aria-label="Increase">+</button>' +
+      '</div>';
+    }
+
+    function renderMenu() {
+      var t = I18N[currentLang];
+
+      document.getElementById("title-mains").textContent = t.mainsTitle;
+      document.getElementById("title-extras").textContent = t.extrasTitle;
+
+      // 1. Store Info Card
+      document.getElementById("store-info-card").innerHTML =
+        '<div class="info-grid">' +
+          '<div><div class="info-label">' + t.hoursLabel + '</div><div class="info-val">' + t.hoursVal + '</div></div>' +
+          '<div><div class="info-label">' + t.breakLabel + '</div><div class="info-val">' + t.breakVal + '</div></div>' +
+          '<div><div class="info-label">' + t.lastLabel + '</div><div class="info-val highlight">' + t.lastVal + '</div></div>' +
+          '<div><div class="info-label">' + t.closedLabel + '</div><div class="info-val">' + t.closedVal + '</div></div>' +
+        '</div>' +
+        '<div class="info-phone-row">' +
+          '<span class="info-label">' + t.phoneLabel + '</span>' +
+          '<a class="info-phone-btn" href="tel:0547438439">📞 054-743-8439</a>' +
+        '</div>';
+
+      // 2. Main Menu 4 Items (50:50 Split)
+      var mainsHTML = "";
+      for (var i = 0; i < MENU.mains.length; i++) {
+        var m = MENU.mains[i];
+        var mt = t.items[m.id];
+        var subTitle = currentLang === "ko" ? m.en : m.ko;
+        var cardClass = m.mediaBadge === "summer" ? "split-card summer-card" : "split-card";
+
+        var mediaBadgeHTML = "";
+        if (m.mediaBadge === "best") {
+          mediaBadgeHTML = '<span class="badge badge-best">★ ' + t.badges.best + '</span>';
+        } else if (m.mediaBadge === "summer") {
+          mediaBadgeHTML = '<span class="badge badge-summer">☀️ ' + t.badges.summer + '</span>';
+        }
+
+        var tagRowHTML = "";
+        if (m.temp === "hot") {
+          tagRowHTML = '<div class="tag-row"><span class="badge badge-hot">🔥 ' + t.badges.hot + '</span></div>';
+        } else if (m.temp === "cold") {
+          tagRowHTML = '<div class="tag-row"><span class="badge badge-cold">❄️ ' + t.badges.cold + '</span></div>';
+        }
+
+        var ingHTML = "";
+        if (m.hasIng) {
+          ingHTML = '<div class="ing-chips">';
+          for (var g = 0; g < t.bibimbapIng.length; g++) {
+            ingHTML += '<span class="ing-chip">' + t.bibimbapIng[g] + '</span>';
+          }
+          ingHTML += '</div>';
+        }
+
+        mainsHTML +=
+          '<article class="' + cardClass + '">' +
+            '<div class="card-media">' +
+              (mediaBadgeHTML ? '<div class="media-badge-wrap">' + mediaBadgeHTML + '</div>' : '') +
+              '<img src="' + m.img + '" alt="' + mt.name + '" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';" />' +
+              '<div class="svg-fallback">' +
+                FOOD_SVGS[m.id] +
+                '<span class="svg-fallback-label">' + m.ko + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="card-body">' +
+              '<div class="card-top">' +
+                tagRowHTML +
+                '<h3 class="dish-name">' + mt.name + '</h3>' +
+                '<div class="dish-sub">' + subTitle + '</div>' +
+                '<p class="dish-desc">' + mt.desc + '</p>' +
+                ingHTML +
+              '</div>' +
+              '<div class="card-bottom">' +
+                '<div class="dish-price">' + formatPrice(m.price, currentLang) + '</div>' +
+                '<div id="stepper-' + m.id + '">' + buildStepper(m.id) + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+      }
+      document.getElementById("main-menu-list").innerHTML = mainsHTML;
+
+      // 3. Extras & Takeout
+      var extrasHTML = "";
+      for (var j = 0; j < MENU.extras.length; j++) {
+        var ex = MENU.extras[j];
+        var ext = t.items[ex.id];
+        var exSub = currentLang === "ko" ? ex.en : ex.ko;
+        extrasHTML +=
+          '<article class="extra-card">' +
+            '<div class="extra-info">' +
+              '<div class="extra-name-row">' +
+                '<span class="extra-name">' + ext.name + '</span>' +
+                '<span class="extra-sub">' + exSub + '</span>' +
+              '</div>' +
+              '<div class="extra-desc">' + ext.desc + '</div>' +
+            '</div>' +
+            '<div class="extra-right">' +
+              '<span class="extra-price">' + formatPrice(ex.price, currentLang) + '</span>' +
+              '<div id="stepper-' + ex.id + '">' + buildStepper(ex.id) + '</div>' +
+            '</div>' +
+          '</article>';
+      }
+      document.getElementById("extras-grid").innerHTML = extrasHTML;
+
+      // 4. Country of Origin
+      var originRows = "";
+      for (var o = 0; o < t.origin.length; o++) {
+        originRows +=
+          '<div class="origin-row">' +
+            '<span class="origin-k">' + t.origin[o].k + '</span>' +
+            '<span class="origin-v">' + t.origin[o].v + '</span>' +
+          '</div>';
+      }
+      document.getElementById("origin-card").innerHTML =
+        '<div class="origin-head">' +
+          '<h2 class="origin-title">' + t.originTitle + '</h2>' +
+          '<span class="info-label">원산지 표기</span>' +
+        '</div>' +
+        '<div class="origin-grid">' + originRows + '</div>';
+
+      // Modal buttons
+      document.getElementById("order-modal-sub").textContent = t.modalSub;
+      document.getElementById("btn-order-reset").textContent = t.reset;
+      document.getElementById("btn-order-close").textContent = t.close;
+    }
+
+    function updateQty(id, delta) {
+      var next = (cart[id] || 0) + delta;
+      if (next <= 0) {
+        delete cart[id];
+      } else {
+        cart[id] = next;
+      }
+      var holder = document.getElementById("stepper-" + id);
+      if (holder) holder.innerHTML = buildStepper(id);
+      updateCartBar();
+    }
+
+    function resetOrder() {
+      cart = {};
+      var all = getAllItems();
+      for (var i = 0; i < all.length; i++) {
+        var holder = document.getElementById("stepper-" + all[i].id);
+        if (holder) holder.innerHTML = buildStepper(all[i].id);
+      }
+      updateCartBar();
+    }
+
+    function updateCartBar() {
+      var bar = document.getElementById("cart-bar");
+      var isMenuVisible = !document.getElementById("screen-menu").classList.contains("hidden");
+      var all = getAllItems();
+      var totalCount = 0;
+      var totalPrice = 0;
+      for (var i = 0; i < all.length; i++) {
+        var q = cart[all[i].id] || 0;
+        totalCount += q;
+        totalPrice += q * all[i].price;
+      }
+
+      if (totalCount > 0 && isMenuVisible) {
+        var t = I18N[currentLang];
+        document.getElementById("cart-count").textContent = totalCount + " " + t.countText;
+        document.getElementById("cart-total").textContent = formatPrice(totalPrice, currentLang);
+        document.getElementById("cart-cta-text").textContent = t.cta;
+        bar.classList.remove("hidden");
+      } else {
+        bar.classList.add("hidden");
+      }
+    }
+
+    function openOrderModal() {
+      var t = I18N[currentLang];
+      var all = getAllItems();
+      var rowsHTML = "";
+      var total = 0;
+
+      for (var i = 0; i < all.length; i++) {
+        var item = all[i];
+        var qty = cart[item.id] || 0;
+        if (qty > 0) {
+          var sub = qty * item.price;
+          total += sub;
+          rowsHTML +=
+            '<div class="order-row">' +
+              '<div>' +
+                '<div class="order-ko-main">' + item.ko + ' <span class="qty-accent">× ' + qty + '</span></div>' +
+                '<div class="order-sub-name">' + t.items[item.id].name + ' (' + formatPrice(item.price, currentLang) + ')</div>' +
+              '</div>' +
+              '<div class="order-sub-price">' + formatKoWon(sub) + '</div>' +
+            '</div>';
+        }
+      }
+
+      if (!rowsHTML) return;
+      document.getElementById("order-modal-body").innerHTML = rowsHTML;
+      document.getElementById("order-modal-total").textContent = formatKoWon(total);
+      document.getElementById("modal-order").classList.remove("hidden");
+    }
+
+    function closeOrderModal() {
+      document.getElementById("modal-order").classList.add("hidden");
+    }
+  </script>
+</body>
+</html>
